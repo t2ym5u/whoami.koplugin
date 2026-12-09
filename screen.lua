@@ -32,6 +32,7 @@ local T               = require("ffi/util").template
 
 local MenuHelper = require("menu_helper")
 local ScreenBase = require("screen_base")
+local Timer      = require("timer")
 local Game       = lrequire("game")
 
 local DeviceScreen = Device.screen
@@ -310,12 +311,18 @@ function WhoAmIScreen:_redraw(mode)
 end
 
 -- ---------------------------------------------------------------------------
--- Countdown: one tick a second, redrawing only the timer box.
+-- Countdown: one tick a second, redrawing only the timer box. The time
+-- left is read from a game-common Timer, not counted down one tick at a
+-- time: a slow repaint no longer lengthens the turn, and the Timer stops
+-- while the reader sleeps (ScreenBase:onSuspend).
 -- ---------------------------------------------------------------------------
 
-function WhoAmIScreen:_startTicks()
-    self:cancelScheduled()
-    self._tick_gen = (self._tick_gen or 0) + 1
+function WhoAmIScreen:_startTicks(seconds)
+    self:_stopTicks()
+    self.time_left   = seconds
+    self._clock_total = seconds
+    self._clock      = Timer:new()
+    self._clock:start()
     local gen = self._tick_gen
     self:schedule(1, function() self:_onTick(gen) end)
 end
@@ -323,39 +330,50 @@ end
 function WhoAmIScreen:_stopTicks()
     self._tick_gen = (self._tick_gen or 0) + 1
     self:cancelScheduled()
+    if self._clock then
+        self.time_left = self:_secondsLeft()
+        self._clock:stop()
+        self._clock = nil
+    end
+end
+
+-- Whole seconds left on the running countdown.
+function WhoAmIScreen:_secondsLeft()
+    if not self._clock then return self.time_left or 0 end
+    return math.max(0, self._clock_total - math.floor(self._clock:getElapsed()))
 end
 
 function WhoAmIScreen:_timerText()
-    local s = math.max(0, self.time_left or 0)
+    local s = self:_secondsLeft()
     return string.format("%d:%02d", math.floor(s / 60), s % 60)
 end
 
 function WhoAmIScreen:_onTick(gen)
     if gen ~= self._tick_gen then return end
-    self.time_left = (self.time_left or 0) - 1
+    local left = self:_secondsLeft()
+    local changed = left ~= self.time_left
+    self.time_left = left
     if self.phase == "ready" then
-        if self.time_left <= 0 then
+        if left <= 0 then
             return self:_beginPlay()
         end
-        self:_setTimerText(tostring(self.time_left))
+        if changed then self:_setTimerText(tostring(left)) end
     elseif self.phase == "playing" then
-        if self.time_left <= 0 then
+        if left <= 0 then
             return self:onEndTurn()
         end
-        self:_setTimerText(self:_timerText())
+        if changed then self:_setTimerText(self:_timerText()) end
     else
         return
     end
     self:schedule(1, function() self:_onTick(gen) end)
 end
 
+-- The box keeps its size whatever the text: repaint it alone.
 function WhoAmIScreen:_setTimerText(text)
     if not self.timer_text then return end
     self.timer_text:setText(text)
-    local box = self.timer_box
-    UIManager:setDirty(self, function()
-        return "fast", Geom:new{ x = box.dimen.x, y = box.dimen.y, w = box.dimen.w, h = box.dimen.h }
-    end)
+    self:repaintPart(self.timer_box)
 end
 
 -- ---------------------------------------------------------------------------
@@ -378,18 +396,16 @@ function WhoAmIScreen:onReady()
         return
     end
     self.phase     = "ready"
-    self.time_left = READY_SECONDS
+    self:_startTicks(READY_SECONDS)
     self:_redraw("full")
-    self:_startTicks()
 end
 
 function WhoAmIScreen:_beginPlay()
     self.game:startTurn()
     self.phase     = "playing"
-    self.time_left = self.duration
     self.last_action = 0
+    self:_startTicks(self.duration)
     self:_redraw("full")
-    self:_startTicks()
 end
 
 -- A second tap landing right after the first (a bounce, or the holder tapping

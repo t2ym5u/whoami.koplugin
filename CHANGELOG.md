@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.11] - 2026-12-09
+
+### Fixed
+- The countdown refreshes only its own box each second instead of the whole
+  screen: less ghosting and less work on the reader.
+- The countdown reads the clock instead of counting ticks: a slow repaint no
+  longer makes the turn longer, and the time the reader sleeps no longer
+  counts.
+
+### Changed
+- Picks up game-common 1.23.0: timers and play time stop while the reader
+  sleeps, and a saved game that can no longer be read offers to start a new
+  one instead of keeping the game from opening.
+
+
 ## [1.1.10] - 2026-12-09
 
 ### Changed
