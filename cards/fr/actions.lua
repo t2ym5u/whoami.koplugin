@@ -26,7 +26,7 @@ return {
     "Être cow-boy", "Être ninja", "Être chevalier", "Être astronaute", "Marcher sur la Lune", "Faire l'épouvantail",
     "Être un arbre dans le vent", "Tirer sur une corde", "Pousser un mur", "Soulever un piano", "Jouer à cache-cache", "Jouer à saute-mouton",
     "Jouer à la marelle", "Faire un bras de fer", "Jouer à pierre-feuille-ciseaux", "Taper dans la main", "Serrer la main", "Faire la révérence",
-    "Demander en mariage", "Embrasser une grenouille", "Recevoir un César", "Faire un discours", "Être coincé dans un ascenseur", "Se faire couper les cheveux",
+    "Demander en mariage", "Embrasser une grenouille", "Recevoir un trophée", "Faire un discours", "Être coincé dans un ascenseur", "Se faire couper les cheveux",
     "Laver un chien", "Donner un bain au chat", "Fuir une abeille", "Croquer un citron", "Manger un piment", "Faire la bise",
     "Couper du saucisson", "Déboucher une bouteille de champagne", "Faire une tartine", "Tremper un croissant dans son café", "Ouvrir une huître", "Faire la queue à la boulangerie",
     "Couper le fromage", "Tartiner du beurre", "Casser un œuf", "Battre des blancs en neige", "Pétrir la pâte", "Goûter la sauce",

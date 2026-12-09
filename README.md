@@ -35,17 +35,17 @@ the others give clues, guess as many cards as you can before the time runs out.
   the chosen categories has been played: the last 3,000 cards are remembered.
 - 18 categories, multi-select (or **Mix**), each its own file loaded only when
   played. Plenty of proper nouns (Einstein, Napoléon, Cléopâtre, Marie Curie,
-  Dark Vador, Harry Potter, Louis XIV, la Joconde…); sports legends are retired
+  Sherlock Holmes, Cendrillon, Louis XIV, la Joconde…); sports legends are retired
   or historical athletes only:
 
   | Category | EN | FR |
   |----------|----|----|
   | Famous people | 400 | 432 |
-  | Pop culture characters | 389 | 371 |
-  | Superheroes & villains | 232 | 232 |
-  | Cartoons & comics | 215 | 237 |
+  | Storybook characters | 354 | 359 |
+  | Heroes & villains of fiction | 205 | 201 |
+  | Fables & children's tales | 200 | 201 |
   | Mythology & legends | 240 | 247 |
-  | Movies & series | 425 | 436 |
+  | Classic stories | 355 | 395 |
   | Sports legends (retired or historical) | 224 | 202 |
   | Animals | 400 | 407 |
   | Jobs | 397 | 392 |

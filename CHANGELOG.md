@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.1.13] - 2026-12-09
+
+### Changed
+- Picks up game-common 1.25.0: board zoom with clue bands on every side,
+  board refreshes through the screen.
+- The deck names follow their cards since copyrighted characters left them:
+  "Storybook characters", "Heroes & villains of fiction", "Fables &
+  children's tales", "Classic stories" (were "Pop culture characters",
+  "Superheroes & villains", "Cartoons & comics", "Movies & series").
+- Content: characters, works and brands under trademark or current copyright
+  are gone from every deck, in English and French (Disney/Pixar, Marvel/DC,
+  Star Wars, Harry Potter, Tolkien, video-game and toy brands, cartoon and
+  comic franchises, copyrighted films and TV series...). Public-domain
+  characters stay (fairy tales, myths, classic literature, Sherlock Holmes,
+  the 1926 Winnie-the-Pooh).
+- The decks keep their size with public-domain cards: "Pop culture
+  characters" now draws on classic literature and fairy tales, "Superheroes &
+  villains" on legendary and literary heroes and villains plus hero
+  archetypes, "Cartoons & comics" on fables, nursery rhymes, puppets,
+  public-domain comic strips and cartoon tropes, "Movies & series" on
+  public-domain stories, plays, operas and ballets, early silent films and
+  film/TV genres and formats.
+- Brand names replaced by generic ones (flying disc, sticky tape, insulated
+  bottle, hook-and-loop fastener...); theme-park cards replaced.
+- Because the decks changed, the order of cards drawn may differ from before.
+
 ## [1.1.12] - 2026-12-09
 
 ### Changed

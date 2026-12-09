@@ -26,7 +26,7 @@ return {
     "Being a pirate", "Being a cowboy", "Being a ninja", "Being a knight", "Being an astronaut", "Walking on the Moon",
     "Being a scarecrow", "Being a tree in the wind", "Pulling a rope", "Pushing a heavy wall", "Lifting a piano", "Playing hide and seek",
     "Playing leapfrog", "Hopscotch", "Arm wrestling", "Thumb wrestling", "Rock paper scissors", "High five",
-    "Shaking hands", "Bowing to the queen", "Proposing marriage", "Kissing a frog", "Winning an Oscar", "Giving a speech",
+    "Shaking hands", "Bowing to the queen", "Proposing marriage", "Kissing a frog", "Winning a trophy", "Giving a speech",
     "Being stuck in a lift", "Getting a haircut", "Washing a dog", "Bathing a cat", "Escaping from a bee", "Eating a lemon",
     "Eating a hot chilli", "Peeling a potato", "Whisking eggs", "Kneading dough", "Tasting soup", "Burning the toast",
     "Making a cup of tea", "Pouring cereal", "Carving a turkey", "Eating corn on the cob", "Sucking a lemon", "Blowing on hot food",

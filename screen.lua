@@ -128,8 +128,8 @@ local CATEGORY_ORDER = {
 local function categoryLabel(id)
     local labels = {
         people     = _("Famous people"),
-        characters = _("Pop culture characters"),
-        movies     = _("Movies & series"),
+        characters = _("Storybook characters"),
+        movies     = _("Classic stories"),
         animals    = _("Animals"),
         jobs       = _("Jobs"),
         places     = _("Countries & cities"),
@@ -137,8 +137,8 @@ local function categoryLabel(id)
         objects    = _("Objects"),
         actions    = _("Mimes & actions"),
         mythology  = _("Mythology & legends"),
-        heroes     = _("Superheroes & villains"),
-        cartoons   = _("Cartoons & comics"),
+        heroes     = _("Heroes & villains of fiction"),
+        cartoons   = _("Fables & children's tales"),
         sports     = _("Sports legends"),
         inventions = _("Inventions & discoveries"),
         food       = _("Food & dishes"),
